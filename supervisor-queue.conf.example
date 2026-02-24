@@ -1,0 +1,12 @@
+; Supervisor config for Laravel queue worker (copy to /etc/supervisor/conf.d/ on VPS)
+[program:livelink-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php /var/www/livelink/artisan queue:work database --sleep=3 --tries=3 --max-time=3600
+directory=/var/www/livelink
+autostart=true
+autorestart=true
+user=www-data
+numprocs=1
+redirect_stderr=true
+stdout_logfile=/var/www/livelink/storage/logs/worker.log
+stopwaitsecs=3600

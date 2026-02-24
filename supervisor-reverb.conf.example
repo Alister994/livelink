@@ -1,0 +1,10 @@
+; Supervisor config for Laravel Reverb WebSocket server (copy to /etc/supervisor/conf.d/ on VPS)
+[program:livelink-reverb]
+command=php /var/www/livelink/artisan reverb:start
+directory=/var/www/livelink
+autostart=true
+autorestart=true
+user=www-data
+redirect_stderr=true
+stdout_logfile=/var/www/livelink/storage/logs/reverb.log
+stopwaitsecs=5
